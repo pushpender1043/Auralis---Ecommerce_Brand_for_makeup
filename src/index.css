@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Jost:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Auralis — Warm Cream & Rose Gold */
+    --background: 30 33% 97%;
+    --background-soft: 25 25% 94%;
+    --foreground: 20 15% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 15% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 18%;
+
+    --primary: 1 25% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 20% 92%;
+    --secondary-foreground: 20 15% 25%;
+
+    --muted: 25 15% 93%;
+    --muted-foreground: 20 8% 50%;
+
+    --accent: 10 30% 90%;
+    --accent-foreground: 20 15% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 15% 88%;
+    --input: 25 15% 88%;
+    --ring: 1 25% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 20 15% 18%;
+    --sidebar-primary: 1 25% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 20% 95%;
+    --sidebar-accent-foreground: 20 15% 25%;
+    --sidebar-border: 25 15% 90%;
+    --sidebar-ring: 1 25% 60%;
+
+    --rose-gold: 1 25% 60%;
+    --cream: 30 33% 97%;
+    --warm-brown: 20 15% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Jost', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+/* Glass morphism — light */
+.glass {
+  background: hsl(0 0% 100% / 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+/* Hover lift */
+.hover-lift {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px hsl(var(--primary) / 0.15);
+}
+
+/* Glow border on hover */
+.hover-glow {
+  position: relative;
+  transition: box-shadow 0.4s ease;
+}
+.hover-glow:hover {
+  box-shadow: 0 0 30px hsl(var(--primary) / 0.1), 0 0 60px hsl(var(--primary) / 0.05);
+}
+
+/* Underline reveal */
+.underline-reveal {
+  position: relative;
+  display: inline-block;
+}
+.underline-reveal::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.underline-reveal:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 2px;
+}
+
+/* Remove custom cursor for light theme */
+@media (pointer: fine) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+/* Preloader */
+@keyframes smear-fill {
+  0% { stroke-dashoffset: 300; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.smear-path {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: smear-fill 2s ease-in-out forwards;
+}
